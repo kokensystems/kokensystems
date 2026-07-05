@@ -88,26 +88,8 @@ h3 { font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 600; color: 
 
 /* ── BLOCKQUOTE & VURGULAR ── */
 blockquote { background: linear-gradient(90deg, rgba(229,197,131,0) 0%, rgba(229,197,131,0.08) 50%, rgba(229,197,131,0) 100%); border-top: 1px solid rgba(229, 197, 131, 0.2); border-bottom: 1px solid rgba(229, 197, 131, 0.2); margin: 65px auto; padding: 40px 48px; font-style: italic; font-family: Georgia, serif; position: relative; z-index: 1; text-align: center; font-size: 1.15rem; transition: transform 0.3s ease; }
-blockquote p {
-    position: relative;
-    display: inline-block; /* Yazı ne kadarsa o kadar yer kaplamasını sağlar */
-    margin: 0; 
-    opacity: 0.95; 
-    letter-spacing: 0.5px;
-}
-blockquote p::before {
-    content: "“";
-    position: absolute;
-    top: -25px; /* Yukarı-aşağı ayarı */
-    left: -40px; /* Yazının ne kadar solunda duracağı */
-    font-family: Georgia, serif;
-    font-size: 4rem;
-    color: rgba(229, 197, 131, 0.25);
-    line-height: 1;
-    font-style: normal;
-    pointer-events: none;
-    z-index: 0;
-}blockquote::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); opacity: 0.085; mix-blend-mode: color-dodge; pointer-events: none; z-index: -1; }
+blockquote::before { content: "“"; position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-family: Georgia, serif; font-size: 5rem; color: rgba(229, 197, 131, 0.18); line-height: 1; font-style: normal; pointer-events: none; z-index: 0; }
+blockquote::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); opacity: 0.085; mix-blend-mode: color-dodge; pointer-events: none; z-index: -1; }
 blockquote:hover { transform: translateY(-2px); }
 blockquote p { margin: 0; opacity: 0.95; letter-spacing: 0.5px; }
 .content blockquote p { margin-bottom: 0; }
@@ -207,6 +189,73 @@ mjx-container[display="true"] { display: inline-block !important; text-align: ce
 .coming-soon-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 10; pointer-events: none; }
 .coming-soon-lock { font-size: 2rem; opacity: 0.7; }
 .coming-soon-badge { text-align: center; font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 4px; color: var(--accent-gold); opacity: 0.8; text-transform: uppercase; background: rgba(26, 19, 16, 0.85); padding: 8px 20px; border-radius: 4px; border: 1px solid rgba(229, 197, 131, 0.25); backdrop-filter: blur(4px); }
+
+/* ── AÇILIR-KAPANIR BÖLÜM (ACCORDION) ── */
+.accordion-block {
+    border: 1px solid rgba(229, 197, 131, 0.15);
+    border-radius: 8px;
+    background: rgba(45, 35, 28, 0.4);
+    margin: 32px 0 48px 0;
+    overflow: hidden;
+}
+.accordion-block summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 24px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(229, 197, 131, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    transition: color 0.3s ease, background 0.3s ease;
+}
+.accordion-block summary::-webkit-details-marker { display: none; }
+.accordion-block summary::after {
+    content: '+';
+    font-size: 1.2rem;
+    font-family: -apple-system, sans-serif;
+    font-weight: 300;
+    color: rgba(229, 197, 131, 0.4);
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+.accordion-block[open] summary::after {
+    transform: rotate(45deg);
+    color: rgba(229, 197, 131, 0.7);
+}
+.accordion-block summary:hover {
+    color: rgba(229, 197, 131, 0.9);
+    background: rgba(229, 197, 131, 0.04);
+}
+.accordion-block[open] summary {
+    border-bottom: 1px solid rgba(229, 197, 131, 0.1);
+    color: rgba(229, 197, 131, 0.85);
+}
+.accordion-content {
+    padding: 28px 28px 24px 28px;
+    font-size: 1rem;
+    line-height: 1.78;
+    opacity: 0.9;
+}
+.accordion-content p {
+    margin-bottom: 22px;
+}
+.accordion-content p:last-child {
+    margin-bottom: 0;
+}
+.accordion-atif {
+    display: block;
+    font-style: italic;
+    font-size: 0.85rem;
+    opacity: 0.5;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(229, 197, 131, 0.1);
+    letter-spacing: 0.3px;
+}
 
 /* ── YÜKLEME (SCROLL) ANİMASYONLARI ── */
 .scroll-animate { opacity: 0; transform: translateY(20px); transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); will-change: opacity, transform; }
